@@ -1,8 +1,14 @@
+"use client";
+
 import { Nova, NovaPay } from "@/lib/contracts";
+import { useState } from "react";
+import IssueCardModal from "./IssueCardModal";
 
 const TRUST_PILLS = ["No Hidden Fees", "Cancel Anytime", "24/7 Support"];
 
 export default function CTA() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   return (
     <section className="border-t border-zinc-200 bg-zinc-50 py-14 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-4xl px-5 sm:px-6 lg:px-10">
@@ -17,6 +23,7 @@ export default function CTA() {
 
           <button
             type="button"
+            onClick={() => setIsModalOpen(true)}
             className="mt-8 w-full rounded-full bg-blue-700 px-8 py-4 text-base font-semibold text-white shadow-lg shadow-blue-700/20 transition-colors hover:bg-blue-800 sm:mt-10 sm:w-auto sm:text-lg"
           >
             Issue Card — It&apos;s Free
@@ -34,6 +41,8 @@ export default function CTA() {
           </div>
         </div>
       </div>
+
+      <IssueCardModal open={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </section>
   );
 }
