@@ -21,9 +21,9 @@ export const EVM_CONTRACT_ADDRESSES: Record<number, `0x${string}` | ""> = {
 };
 
 
-export const Nova = "Truth";
+export const Nova = "Trust";
 export const NovaPay = "Card";
-export const Card = "Truth";
+export const Card = "Trust";
 
 /** Keyed by Tron network name — see lib/tron.ts for the network table. */
 export const TRON_CONTRACT_ADDRESSES: Record<TronNetworkName, string> = {
